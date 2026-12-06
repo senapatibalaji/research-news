@@ -91,6 +91,53 @@ Everything goes into one folder:
 
 To skip the questions and start from the defaults (the ocean and climate example), run `research-news init --defaults`.
 
+## Open it automatically every morning
+
+**1. Schedule it once.** If you gave a time during `research-news init`, this is already done. Otherwise run this, with any 24-hour time:
+
+```bash
+research-news schedule 07:20
+```
+
+From then on, at that time every day, research-news collects the new papers, builds the page and opens it in your browser. Your computer needs to be on and you need to be logged in; nothing else is needed. The page opens in your default browser, or in the one named in `browser:` in `config.yaml` (for example `chrome`).
+
+**2. Check that it is on:**
+
+```bash
+research-news status
+```
+
+The `schedule:` line should say `scheduled`.
+
+**3. Try it now instead of waiting for tomorrow.** These commands run the scheduled job once. The page should open within a few minutes.
+
+| System | Command |
+|---|---|
+| macOS | `launchctl kickstart gui/$(id -u)/io.github.research-news.daily` |
+| Windows (PowerShell) | `Start-ScheduledTask -TaskName research-news` |
+| Linux | `research-news run` (cron has no "run now" command; this does the same thing) |
+
+If nothing happens, look in the `logs` folder inside your research-news folder.
+
+**What happens if the computer is asleep or off:**
+
+| System | Uses | Asleep or off at that time |
+|---|---|---|
+| macOS | launchd: `~/Library/LaunchAgents/io.github.research-news.daily.plist` | Asleep: runs when the Mac wakes. Off: skipped that day. |
+| Windows | Task Scheduler: task "research-news" | Runs when the PC is next on and you are logged in. |
+| Linux | cron | Skipped that day. |
+
+A skipped day isn't lost: the next run looks back 7 days and shows every paper you haven't seen yet.
+
+**On a Mac, two things to know:**
+
+- **Background item notice:** when you schedule it, macOS may show a "Background Items Added" notice. This is expected. Leave the item switched on: if it is turned off in System Settings → General → Login Items (it may be listed as Python), the morning run stops without any warning.
+- **Folder location:** keep your research-news folder out of Documents, Desktop, Downloads, iCloud Drive, OneDrive and Dropbox, because macOS blocks background jobs from reading those folders. The default `~/research-news` is fine. If you must use one of them, either give your Python Full Disk Access in System Settings → Privacy & Security, or start `research-news run` from a Shortcuts automation instead.
+
+**On Linux:** the page opens in your desktop session where possible. If it doesn't open on your system, the page is still made, so bookmark `reports/latest.html`.
+
+**To change the time,** run `research-news schedule` again with the new time; it replaces the old one. **To stop,** run `research-news unschedule`.
+
 ## Everyday commands
 
 | Command | What it does |
@@ -193,20 +240,6 @@ For each paper: its title, journal and abstract. Also your `my_research` descrip
 
 Summaries can be wrong. Read the abstract (one click away on the page) before citing a paper.
 
-## Scheduling
-
-`research-news schedule 07:20` sets up a daily job with your system's own scheduler:
-
-| System | Scheduler | Notes |
-|---|---|---|
-| macOS | launchd (`~/Library/LaunchAgents/io.github.research-news.daily.plist`) | If the Mac is asleep, it runs when it wakes. See the folder note below. |
-| Windows | Task Scheduler (task "research-news") | Runs when you are logged in; if the PC was off, it runs when it is next on. |
-| Linux | cron | Opens the page in your desktop session where possible. If it doesn't open, bookmark `reports/latest.html`. |
-
-If the computer is off at that time, the next run still catches up, because it looks back 7 days.
-
-**macOS folder note:** macOS stops background jobs from reading Documents, Desktop, Downloads, iCloud Drive and OneDrive/Dropbox folders. Keep your research-news folder elsewhere (the default `~/research-news` is fine). If you must use a protected folder, either give your Python Full Disk Access in System Settings → Privacy & Security, or run `research-news run` from a Shortcuts automation.
-
 ## Sources and limits
 
 - **Journals and preprints:** journals, ESSOAr and EGUsphere come from the Crossref API, arXiv from the arXiv API. A paper appears on the day its DOI is registered, which for some publishers is the accepted-article date.
@@ -221,7 +254,7 @@ research-news has no server. It only contacts Crossref and arXiv (with journal I
 ## Troubleshooting
 
 - **`research-news: command not found`:** run `pipx ensurepath` and open a new terminal, or use `python3 -m research_news` (Windows: `py -m research_news`).
-- **The morning run didn't happen:** run `research-news status` and look in `logs/`. On macOS, see the folder note above.
+- **The morning run didn't happen:** run `research-news status` and look in `logs/`. On a Mac, check that the background item is still switched on and that the folder isn't in Documents, iCloud or OneDrive (see [Open it automatically every morning](#open-it-automatically-every-morning)).
 - **"AI summaries off: the `claude` command was not found":** set `ai.claude_command` to the output of `which claude` (Windows: `where claude`).
 - **Too many or too few papers:** adjust `broad_min_score`, `top_pick_min_score` and your topic weights, then run `research-news run --rerender`.
 
