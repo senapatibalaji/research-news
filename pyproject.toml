@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-news"
+version = "0.1.0"
+description = "A daily page of new papers from the journals and preprint servers you follow, ranked for your research and optionally summarised by Claude."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Balaji Senapati" }]
+keywords = ["research", "papers", "journals", "arxiv", "crossref", "literature", "alerts", "climate", "oceanography"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+  "Environment :: Console",
+]
+dependencies = ["PyYAML>=5.4"]
+
+[project.optional-dependencies]
+api = ["anthropic>=1.0; python_version >= '3.10'"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/senapatibalaji/research-news"
+Issues = "https://github.com/senapatibalaji/research-news/issues"
+
+[project.scripts]
+research-news = "research_news.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+research_news = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

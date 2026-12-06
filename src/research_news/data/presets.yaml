@@ -1,0 +1,93 @@
+# Built-in presets used by `research-news init`.
+# Journals are read through Crossref by their online ISSN.
+# broad: true = a multi-field journal; only papers that match your topics are shown.
+
+journal_presets:
+  general:
+    label: High-impact, all-science journals (only papers matching your topics are shown)
+    journals:
+      - {name: Nature, short: Nature, issn: 1476-4687, broad: true}
+      - {name: Science, short: Science, issn: 1095-9203, broad: true}
+      - {name: Nature Climate Change, short: Nat. Clim. Change, issn: 1758-6798, broad: true}
+      - {name: Nature Geoscience, short: Nat. Geosci., issn: 1752-0908, broad: true}
+      - {name: Nature Communications, short: Nat. Commun., issn: 2041-1723, broad: true}
+      - {name: Science Advances, short: Sci. Adv., issn: 2375-2548, broad: true}
+      - {name: PNAS, short: PNAS, issn: 1091-6490, broad: true}
+      - {name: Communications Earth & Environment, short: Commun. Earth Environ., issn: 2662-4435, broad: true}
+      - {name: Nature Reviews Earth & Environment, short: Nat. Rev. Earth Environ., issn: 2662-138X, broad: true}
+      - {name: AGU Advances, short: AGU Adv., issn: 2576-604X, broad: true}
+      - {name: Geophysical Research Letters, short: GRL, issn: 1944-8007, broad: true}
+      - {name: Environmental Research Letters, short: ERL, issn: 1748-9326, broad: true}
+      - {name: Earth's Future, short: Earth's Future, issn: 2328-4277, broad: true}
+  climate:
+    label: Climate science
+    journals:
+      - {name: Journal of Climate, short: J. Climate, issn: 1520-0442}
+      - {name: Climate Dynamics, short: Clim. Dyn., issn: 1432-0894}
+      - {name: npj Climate and Atmospheric Science, short: npj Clim. Atmos. Sci., issn: 2397-3722}
+      - {name: Journal of Advances in Modeling Earth Systems, short: JAMES, issn: 1942-2466}
+      - {name: Earth System Dynamics, short: ESD, issn: 2190-4987}
+      - {name: Climate of the Past, short: Clim. Past, issn: 1814-9332}
+      - {name: International Journal of Climatology, short: Int. J. Climatol., issn: 1097-0088}
+      - {name: Reviews of Geophysics, short: Rev. Geophys., issn: 1944-9208}
+      - {name: Geoscientific Model Development, short: GMD, issn: 1991-9603, broad: true}
+  ocean:
+    label: Oceanography
+    journals:
+      - {name: Journal of Physical Oceanography, short: JPO, issn: 1520-0485}
+      - {name: "JGR: Oceans", short: JGR Oceans, issn: 2169-9291}
+      - {name: Ocean Science, short: Ocean Sci., issn: 1812-0792}
+      - {name: Progress in Oceanography, short: Prog. Oceanogr., issn: 0079-6611}
+      - {name: Ocean Modelling, short: Ocean Model., issn: 1463-5003}
+      - {name: Deep-Sea Research Part I, short: DSR I, issn: 0967-0637}
+      - {name: Ocean Dynamics, short: Ocean Dyn., issn: 1616-7228}
+      - {name: Annual Review of Marine Science, short: Annu. Rev. Mar. Sci., issn: 1941-0611}
+  atmosphere:
+    label: Atmospheric science and meteorology
+    journals:
+      - {name: "JGR: Atmospheres", short: JGR Atmos., issn: 2169-8996}
+      - {name: Quarterly Journal of the Royal Meteorological Society, short: QJRMS, issn: 1477-870X}
+      - {name: Journal of the Atmospheric Sciences, short: JAS, issn: 1520-0469}
+      - {name: Weather and Climate Dynamics, short: WCD, issn: 2698-4016}
+      - {name: Bulletin of the American Meteorological Society, short: BAMS, issn: 1520-0477}
+      - {name: Atmospheric Science Letters, short: ASL, issn: 1530-261X}
+
+# Example research description and topics (ocean and climate variability).
+default_research: >
+  Ocean and climate scientist interested in climate variability from interannual to
+  multidecadal timescales: Atlantic multidecadal variability, the AMOC and tipping points,
+  ENSO and Indian Ocean modes, monsoons, Southern Hemisphere circulation, air-sea interaction,
+  teleconnections and coupled climate models.
+
+default_interests:
+  # --- core topics ---
+  - {topic: AMV / AMO, weight: 5, terms: [AMV, AMO, Atlantic multidecadal, Atlantic multi-decadal, Atlantic decadal]}
+  - {topic: AMOC / overturning, weight: 5, terms: [AMOC, Atlantic meridional overturning, meridional overturning, overturning circulation, thermohaline circulation]}
+  - {topic: Tipping points, weight: 5, terms: [tipping point*, tipping element*, TIPMIP, bistab*, abrupt climate change, AMOC collapse]}
+  - {topic: Wavenumber-4, weight: 5, terms: [wavenumber 4, wave number 4, wave 4, zonal wave 4, wavenumber four, subtropical dipole*]}
+  - {topic: Tropical Atlantic, weight: 5, terms: [tropical Atlantic, Atlantic Nino*, Atlantic meridional mode, Atlantic zonal mode, Benguela Nino*]}
+  - {topic: Indian Ocean modes, weight: 5, terms: [Indian Ocean Dipole, IOD, Indian Ocean basin mode, Indian Ocean subtropical dipole]}
+  - {topic: Indian monsoon, weight: 5, terms: [Indian summer monsoon, Indian monsoon, ISMR, South Asian monsoon, monsoon onset]}
+  # --- related topics ---
+  - {topic: ENSO, weight: 3, terms: [ENSO, El Nino*, La Nina*]}
+  - {topic: Pacific decadal, weight: 3, terms: [PDO, IPO, Pacific decadal, Interdecadal Pacific]}
+  - {topic: Decadal variability, weight: 3, terms: [decadal variability, multidecadal, multi-decadal, interdecadal, decadal prediction*, decadal predictability, decadal forecast*]}
+  - {topic: Monsoons, weight: 3, terms: [monsoon*]}
+  - {topic: Indian Ocean, weight: 3, terms: [Indian Ocean]}
+  - {topic: Southern Hemisphere, weight: 3, terms: [Southern Hemisphere, Southern Annular Mode, SAM, Southern Ocean, South Atlantic, South Pacific]}
+  - {topic: North Atlantic, weight: 3, terms: [North Atlantic, NAO, subpolar gyre, Labrador Sea, Gulf Stream]}
+  - {topic: Teleconnections, weight: 3, terms: [teleconnection*, Rossby wave*, wave train*, stationary wave*, Kelvin wave*]}
+  - {topic: Air-sea interaction, weight: 3, terms: [air-sea, ocean-atmosphere, atmosphere-ocean, coupled ocean, mixed layer, Bjerknes feedback, WES feedback, wind-evaporation-SST]}
+  - {topic: SST / ocean heat, weight: 3, terms: [sea surface temperature*, SST, SSTs, ocean heat content, ocean heat uptake, ocean warming, marine heatwave*]}
+  - {topic: Models & experiments, weight: 3, terms: [CMIP*, large ensemble*, pacemaker, hosing, freshwater forcing, freshwater flux*, DAMIP, aerosol forcing, internal variability, forced response]}
+  - {topic: Tropical circulation, weight: 3, terms: [ITCZ, Intertropical Convergence Zone, Walker circulation, Hadley circulation, Hadley cell*]}
+  # --- general background (not shown as tags) ---
+  - {topic: Ocean, weight: 1, terms: [ocean*, sea level, upwelling, thermocline, salinity, boundary current*, eddy, eddies]}
+  - {topic: Climate, weight: 1, terms: [climat*, global warming, warming, reanalys*, Earth system model*, paleoclimat*]}
+  - {topic: Atmosphere, weight: 1, terms: [atmospher*, precipitation, rainfall, drought*, heatwave*, jet stream, storm track*, circulation]}
+  - {topic: Polar, weight: 1, terms: [sea ice, Arctic, Antarctic*]}
+
+default_preprints:
+  arxiv: {enabled: true, categories: [physics.ao-ph], broad: false}
+  essoar: {enabled: true, broad: true}
+  egusphere: {enabled: true, broad: true}
