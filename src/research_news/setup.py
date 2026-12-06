@@ -48,9 +48,9 @@ def wizard(home):
     print("\n2. AI summaries (optional)")
     claude = ai_mod.find_claude()
     print("   none           no AI; each paper shows a key sentence from its abstract (free)")
-    print("   claude-code    uses Claude Code and your Claude subscription"
+    print("   claude-code    uses Claude Code (needs a paid Claude plan; not the Free plan)"
           + (f"  (found: {claude})" if claude else "  (not found on this computer)"))
-    print("   anthropic-api  uses an Anthropic API account (pay per use; needs Python 3.10+)")
+    print("   anthropic-api  uses an Anthropic API account (pay per use, no free tier; needs Python 3.10+)")
     provider = ask("   Choose", "claude-code" if claude else "none")
     if provider not in ("none", "claude-code", "anthropic-api"):
         print(f"   '{provider}' is not an option; using none.")
