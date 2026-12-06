@@ -24,7 +24,7 @@ Every day, research-news collects the papers published since its last run, score
 | AI option | What you need | Cost |
 |---|---|---|
 | `none` (default) | Nothing | Free |
-| `claude-code` | [Claude Code](https://claude.com/claude-code) installed and signed in with your Claude subscription | Included in your plan; counts towards your usage |
+| `claude-code` | [Claude Code](https://claude.com/claude-code) installed and signed in with your Claude subscription | No API key needed |
 | `anthropic-api` | An Anthropic API account, and Python 3.10+ | Pay per use. At about 50–80 papers a day: roughly $5 a month with Opus, $2–3 with Sonnet, under $0.20 with Haiku |
 
 ## Install
@@ -166,7 +166,7 @@ Set `ai.provider` in `config.yaml`, or choose during `init`.
 
 ### `claude-code`
 
-Uses the `claude` command from [Claude Code](https://claude.com/claude-code) with your Claude subscription: no API key, no extra bill. Sign in to Claude Code once (`claude`, then `/login`). After that, research-news runs `claude -p` in the background with all tools turned off.
+Uses the `claude` command from [Claude Code](https://claude.com/claude-code), signed in with your Claude subscription. No API key is needed. Sign in to Claude Code once (`claude`, then `/login`). After that, research-news runs `claude -p` in the background with all tools turned off.
 
 `ai.model` can be `opus` (default), `sonnet` or `haiku`.
 
