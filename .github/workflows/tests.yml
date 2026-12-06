@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.13"]
+        exclude:
+          - os: macos-latest   # no Python 3.9 build for Apple-silicon runners
+            python: "3.9"
+        include:
+          - os: macos-latest
+            python: "3.10"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[api,test]"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Command line
+        run: |
+          research-news --version
+          research-news init --defaults --home rn-ci
+          research-news status --home rn-ci
+
+  live-run:
+    # One real run against Crossref and arXiv (no AI). External services can be down, so this may fail.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e .
+      - run: |
+          research-news init --defaults --home rn-live
+          research-news run --no-open --no-ai --days 1 --home rn-live
+          test -f rn-live/reports/latest.html
