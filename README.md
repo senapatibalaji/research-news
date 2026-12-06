@@ -15,6 +15,10 @@ Every day, research-news collects the papers published since its last run, score
 - **Works without AI.** Without it, each paper shows the key sentence from its abstract.
 - **One file per day:** the page is a single HTML file on your computer, with a filter box, a "top picks only" view and links to earlier days.
 
+### Don't want to install anything?
+
+Use the **[research-news template](https://github.com/senapatibalaji/research-news-template)**. GitHub runs research-news for you every morning and publishes your page as a website you can open on any device, including your phone. You set it up in about 5 minutes in your web browser, with a free GitHub account. The rest of this README is for running research-news on your own computer.
+
 ## What you need
 
 - **Python 3.9 or newer.** On macOS and Linux it is usually already installed: check with `python3 --version`. On Windows, install it from [python.org](https://www.python.org/downloads/) and tick "Add Python to PATH".
