@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-news"
-version = "0.1.0"
+version = "0.1.1"
 description = "A daily page of new papers from the journals and preprint servers you follow, ranked for your research and optionally summarised by Claude."
 readme = "README.md"
 requires-python = ">=3.9"

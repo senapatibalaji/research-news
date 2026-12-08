@@ -61,11 +61,27 @@ def _merge(defaults, user):
     return out
 
 
+class ConfigError(ValueError):
+    """config.yaml exists but can't be read."""
+
+
 def load_config(home):
     if not home.config.exists():
         raise FileNotFoundError(
             f"No config found at {home.config}. Run `research-news init` first.")
-    cfg = yaml.safe_load(home.config.read_text(encoding="utf-8")) or {}
+    try:
+        cfg = yaml.safe_load(home.config.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        where = f" on line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+        problem = getattr(e, "problem", None) or str(e).splitlines()[0]
+        raise ConfigError(
+            f"{home.config} has a mistake{where}: {problem}.\n"
+            "Fix that line in a text editor (a common cause is a missing space before a # note), "
+            "or run `research-news init --force` to start again.") from None
+    if not isinstance(cfg, dict):
+        raise ConfigError(f"{home.config} should be a list of settings (key: value). "
+                          "Run `research-news init --force` to start again.")
     cfg["settings"] = _merge(DEFAULT_SETTINGS, cfg.get("settings"))
     cfg.setdefault("my_research", "")
     cfg.setdefault("interests", [])
@@ -89,9 +105,12 @@ def _scalar(v):
 
 
 def _line(key, value, comment):
-    """'  key: value' padded so the comments line up. value is a number or an already-formatted string."""
+    """'  key: value' padded so the comments line up. value is a number or an already-formatted string.
+
+    A YAML comment needs a space before the #, so a long value still gets one.
+    """
     text = f"{key}: {value}"
-    return f"{text:<32}# {comment}"
+    return f"{text.ljust(31)} # {comment}"
 
 
 def render_config(cfg):

@@ -260,6 +260,7 @@ research-news has no server. It only contacts Crossref and arXiv (with journal I
 - **`research-news: command not found`:** run `pipx ensurepath` and open a new terminal, or use `python3 -m research_news` (Windows: `py -m research_news`).
 - **The morning run didn't happen:** run `research-news status` and look in `logs/`. On a Mac, check that the background item is still switched on and that the folder isn't in Documents, iCloud or OneDrive (see [Open it automatically every morning](#open-it-automatically-every-morning)).
 - **"AI summaries off: the `claude` command was not found":** set `ai.claude_command` to the output of `which claude` (Windows: `where claude`).
+- **"config.yaml has a mistake on line …":** open `config.yaml` in a text editor and fix that line. A note after a setting needs a space before its `#`, and indentation must use spaces, not tabs. Or run `research-news init --force` to start again.
 - **Too many or too few papers:** adjust `broad_min_score`, `top_pick_min_score` and your topic weights, then run `research-news run --rerender`.
 
 ## Development

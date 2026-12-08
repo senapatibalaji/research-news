@@ -32,11 +32,12 @@ def cmd_init(args, home):
 
 
 def cmd_run(args, home):
+    from .config import ConfigError
     from .digest import run
 
     try:
         run(home, no_open=args.no_open, no_ai=args.no_ai, days=args.days, rerender=args.rerender)
-    except FileNotFoundError as e:
+    except (FileNotFoundError, ConfigError) as e:
         print(e)
         return 1
     return 0
